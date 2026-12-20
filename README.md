@@ -2,7 +2,9 @@
 
 Give your agent a LinkedIn profile URL to find a verified work email or a direct phone number. Give it a CSV or Excel file to fill missing contact details across a prospect list.
 
-The [iLoveUsers skill](skills/iloveusers-gtm-lead-enrichment/SKILL.md) helps B2B sales and go-to-market teams check the cost first, skip duplicates and keep the original spreadsheet intact.
+The iLoveUsers skill helps B2B sales and go-to-market teams check the cost first, skip duplicates and keep the original spreadsheet intact.
+
+[View on skills.sh](https://www.skills.sh/qkitnp/iloveusers-skills/iloveusers-gtm-lead-enrichment) · [Read the skill](skills/iloveusers-gtm-lead-enrichment/SKILL.md) · [Connect your agent](https://iloveusers.com/agents)
 
 ## Install
 
@@ -10,7 +12,7 @@ The [iLoveUsers skill](skills/iloveusers-gtm-lead-enrichment/SKILL.md) helps B2B
 npx skills add qKitNp/iloveusers-skills --skill iloveusers-gtm-lead-enrichment
 ```
 
-Choose your agent when prompted. The skill teaches the workflow. To run lookups, [connect your agent to iLoveUsers](https://iloveusers.com/agents) at `https://iloveusers.com/mcp` and sign in through your browser. If you already connected the server, skip that step.
+Choose your agent when prompted. To run lookups, connect the iLoveUsers MCP server at `https://iloveusers.com/mcp` and sign in through your browser. If you already connected the server, skip that step.
 
 For OpenCode v2, run these commands in your project folder and approve the sign-in when prompted.
 
