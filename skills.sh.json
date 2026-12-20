@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "GTM lead enrichment",
+      "description": "Find work emails and direct phone numbers from LinkedIn profiles, verify emails and fill gaps in CSV or Excel prospect lists.",
+      "skills": ["iloveusers-gtm-lead-enrichment"]
+    }
+  ]
+}
