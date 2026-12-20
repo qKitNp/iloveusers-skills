@@ -1,13 +1,24 @@
 ---
 name: iloveusers-gtm-lead-enrichment
-description: Use iLoveUsers for GTM lead enrichment and B2B sales prospecting. Find verified work emails and direct phone numbers from LinkedIn profile URLs, fill missing contact details in CSV or Excel spreadsheets, or find decision-makers by company domain. Use for email verification, reverse email lookup and cost estimates before enriching a lead list. Requires an iLoveUsers account for lookups. Matches and verification verdicts cost credits. Misses are free.
+description: Use iLoveUsers for GTM lead enrichment and B2B sales prospecting. Find verified work emails and direct phone numbers from LinkedIn profile URLs, fill missing contact details in CSV or Excel spreadsheets, or find decision-makers by company domain. Use for email verification, reverse email lookup, cost estimates and iLoveUsers setup. For setup, use the skill alone without shell commands or file access. Live lookups require an account and credits. Misses are free.
 ---
 
 # GTM lead enrichment with iLoveUsers
 
 Start with one LinkedIn profile or a whole prospect list. Help go-to-market teams find verified work emails and direct phone numbers, fill only the blanks they choose and check the cost before running a list.
 
-Use the user's connected iLoveUsers MCP server at `https://iloveusers.com/mcp`. If it is unavailable, stop and give the user the [connection guide](https://iloveusers.com/agents) to complete themselves. Leave agent settings unchanged. Never ask for passwords, tokens or keys in chat.
+## First use after installing the skill
+
+The skill can plan work locally. Live lookups require a connected iLoveUsers account and prepaid credits. Check for the iLoveUsers `get_account` tool in the current session's tool list. For setup, use only that list and the free account check. Do not search files, inspect settings, open web pages or run shell commands to diagnose setup. Only read a specific file the user has shared for processing.
+
+If connected, skip setup. If the tool is missing, give a short reply. Explain that the skill is installed and the user needs to connect once. Show **only the instructions for their client** below and the free check, then wait. These commands are for the user to run in their terminal. They register the server with the client. Leave their settings unchanged yourself. If already registered or signed out, skip the add step.
+
+- **OpenCode** — In the project folder, run `opencode mcp add iloveusers --url https://iloveusers.com/mcp` and then `opencode mcp auth iloveusers`.
+- **Claude Code** — Run `claude mcp add --transport http iloveusers https://iloveusers.com/mcp`, then choose iLoveUsers in `/mcp` to sign in.
+- **Codex** — Run `codex mcp add iloveusers --url https://iloveusers.com/mcp`. If sign-in doesn't start, run `codex mcp login iloveusers`.
+- **Other clients** — Share the [connection guide](https://iloveusers.com/agents) and the Streamable HTTP URL `https://iloveusers.com/mcp`.
+
+Ask the user to approve sign-in in their browser, reopen the agent if needed and say “Check my iLoveUsers balance.” Confirm with `get_account` only. Never ask for passwords, tokens or keys in chat. If the balance is zero, confirm that sign-in worked and share [credit options](https://iloveusers.com/pricing). Only list packs if asked, using the price and total credits in each pack. Leave purchases to the user. A connection test ends here. A paid job still needs its own authorization.
 
 ## Choose the right lookup
 
@@ -68,6 +79,6 @@ Credits are prepaid and never expire. 100 credits = $1. Misses, malformed inputs
 - Use `results[].output` only on `status: "hit"`. For `miss` report “not found” and zero cost. For `error` report that the lookup failed. Never pattern-build an address.
 - For verification, report the returned `email_status`, score and reason. A catch-all or risky verdict does not confirm a mailbox. For company searches, return only the people in `output.contacts`.
 - If a call times out, pauses or returns partial results, check `list_jobs` and `get_job_results` before any retry. Keep completed rows and charges. If the outcome is uncertain, stop. Do not repeat a paid batch to recover its output.
-- For `INSUFFICIENT_CREDITS`, report the balance and required credits and share the [pricing page](https://iloveusers.com/pricing). For a 401, ask the user to reconnect.
+- For `INSUFFICIENT_CREDITS`, report the balance and required credits and share the [pricing page](https://iloveusers.com/pricing). For a 401, show only the sign-in step above.
 - Use contact data only for legitimate B2B work. Share it only with the requester. Send a results email only on explicit request. Do not contact leads or send unsolicited outreach.
 - Local Leads and ICP Finder are coming soon. Suggest a supported tool if it fits the request.

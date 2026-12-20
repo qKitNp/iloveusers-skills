@@ -12,9 +12,18 @@ The iLoveUsers skill helps B2B sales and go-to-market teams check the cost first
 npx skills add qKitNp/iloveusers-skills --skill iloveusers-gtm-lead-enrichment
 ```
 
-Choose your agent when prompted. To run lookups, connect the iLoveUsers MCP server at `https://iloveusers.com/mcp` and sign in through your browser. If you already connected the server, skip that step.
+Choose your agent when prompted. Start a new session and ask this first.
 
-For OpenCode v2, run these commands in your project folder and approve the sign-in when prompted.
+> Check my iLoveUsers balance. If I’m not connected, show me how to sign in. Don’t run any lookups.
+
+The skill can help you plan a spreadsheet job right away. Live lookups require a one-time connection to [iLoveUsers](https://iloveusers.com/agents) and prepaid credits. Approve sign-in in your browser. Checking your balance is free, even if you have zero credits.
+
+<details>
+<summary>Connect manually in OpenCode, Claude Code or Codex</summary>
+
+If you already added the server, skip the add command. If you already signed in, skip setup entirely.
+
+For OpenCode v2, run these commands in your project folder.
 
 ```sh
 opencode mcp add iloveusers --url https://iloveusers.com/mcp
@@ -22,9 +31,13 @@ opencode mcp auth iloveusers
 opencode mcp list
 ```
 
-Start a new agent session and try this free check.
+For Claude Code, run `claude mcp add --transport http iloveusers https://iloveusers.com/mcp`, then select iLoveUsers in `/mcp` to sign in.
 
-> Use iLoveUsers to show my credit balance and current prices. Stop before running any lookups.
+For Codex, run `codex mcp add iloveusers --url https://iloveusers.com/mcp`. If sign-in doesn't start, run `codex mcp login iloveusers`.
+
+For other clients, use `https://iloveusers.com/mcp` with Streamable HTTP. Reopen the agent if the new connection doesn't appear, then check your balance.
+
+</details>
 
 ## Try it on a lead list
 
